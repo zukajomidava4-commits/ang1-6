@@ -1,10 +1,33 @@
-@for (el of products; track $index) {
-   <div class="card" style="width: 18rem;" (click)="printProduct(el)"> 
-  <img [src]="el.image" class="card-img-top" alt="...">
-  <div class="card-body">
-    <h5 class="card-title">{{el.name}}</h5>
-    <p>{{el.price}} $</p>
-  </div>
 
+<div>
+  <button (click)="showAll()">All</button>
+
+  @for (cat of categories; track $index) {
+    <button (click)="filterByCategory(cat.id)">
+      {{cat.name}}
+    </button>
+  }
 </div>
-}
+
+
+<div>
+  <button (click)="sortByPrice()">Sort by Price</button>
+  <button (click)="sortBySpiciness()">Sort by Spiciness</button>
+</div>
+
+
+<div>
+  @for (p of filteredProducts; track $index) {
+    <div>
+
+      <img [src]="p.image" width="150">
+
+      <h3>{{p.name}}</h3>
+
+      <p>Price: {{p.price}}</p>
+
+      <p>Spicy: {{p.spiciness}}</p>
+
+    </div>
+  }
+</div>

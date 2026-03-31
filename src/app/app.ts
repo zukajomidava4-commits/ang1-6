@@ -1,25 +1,58 @@
-import { identifierName } from '@angular/compiler';
-import { Component, signal } from '@angular/core';
-import { producerUpdatesAllowed } from '@angular/core/primitives/signals';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  templateUrl: './app.html'
 })
 export class App {
-  protected readonly title = signal('ang1-6');
+
+  categories = [
+    { id: 1, name: 'Salads' },
+    { id: 2, name: 'Soups' },
+    { id: 3, name: 'Chicken-Dishes' },
+    { id: 4, name: 'Beef-Dishes' },
+    { id: 5, name: 'Seafood-Dishes' },
+    { id: 6, name: 'Vegetable-Dishes' },
+    { id: 7, name: 'Bits&Bites' },
+    { id: 8, name: 'On-The-Side' }
+  ];
+
+  products = 
+[
+  {
+    "id": 1,
+    "name": "Salads"
+  },
+  {
+    "id": 2,
+    "name": "Soups"
+  },
+  {
+    "id": 3,
+    "name": "Chicken-Dishes"
+  },
+  {
+    "id": 4,
+    "name": "Beef-Dishes"
+  },
+  {
+    "id": 5,
+    "name": "Seafood-Dishes"
+  },
+  {
+    "id": 6,
+    "name": "Vegetable-Dishes"
+  },
+  {
+    "id": 7,
+    "name": "Bits&Bites"
+  },
+  {
+    "id": 8,
+    "name": "On-The-Side"
+  },
 
 
-
-
-
-
-
-
-products=[
   {
     "id": 1,
     "name": "Laab kai chicken salad",
@@ -290,32 +323,32 @@ products=[
     "spiciness": 1,
     "categoryId": 8
   }
-]
+];
+ 
+  filteredProducts = [...this.products];
+
+  filterByCategory(categoryId: number) {
+    this.filteredProducts = this.products.filter(
+      p => p.categoryId === categoryId
+    );
+  }
+
+ 
+  showAll() {
+    this.filteredProducts = [...this.products];
+  }
 
 
-printProduct(product: { id: number; name: string }) {
-  console.log(product.id, product.name);
+  sortByPrice() {
+    this.filteredProducts = [...this.filteredProducts].sort(
+      (a, b) => a.price! - b.price!
+    );
+  }
+
+
+  sortBySpiciness() {
+    this.filteredProducts = [...this.filteredProducts].sort(
+      (a, b) => a.spiciness! - b.spiciness!
+    );
+  }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}
-
-
-
-
